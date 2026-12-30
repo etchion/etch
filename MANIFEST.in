@@ -1,0 +1,9 @@
+include LICENSE
+include NOTICE
+include README.md
+include CHANGELOG.md
+include SECURITY.md
+include CONTRIBUTING.md
+include pyproject.toml
+recursive-include examples *.json
+recursive-include tests *.py
