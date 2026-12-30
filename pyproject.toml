@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "etchion"
 dynamic = ["version"]
-description = "Etch — local-first AI memory component; local memory kernel and MCP stdio server."
+description = "Etchion, Etch your AI memory. Local-first AI memory component; local memory kernel and MCP stdio server."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"

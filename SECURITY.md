@@ -2,8 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report suspected vulnerabilities privately through the repository's
-Security tab (GitHub private vulnerability reporting), or by email to
+Please report suspected vulnerabilities privately by email to
 [info@etchion.com](mailto:info@etchion.com). Do not open a public issue for a
 security report. Include the affected version or commit, a short description,
 reproduction steps, and any relevant configuration. We will acknowledge receipt
@@ -14,7 +13,7 @@ There is no bug bounty program and no monetary reward is promised.
 ## Supported versions
 
 Security fixes are applied to the latest `main` branch and the latest public
-release line. Older releases may not receive fixes.
+release line. Older snapshots may not receive fixes.
 
 ## Scope and threat model
 

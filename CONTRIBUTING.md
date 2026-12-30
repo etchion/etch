@@ -4,8 +4,8 @@ Thank you for your interest in Etch.
 
 ## Issues and pull requests
 
-- Open an issue using the templates for a reproducible bug, a feature request,
-  or a documentation or host configuration question.
+- Open an issue for reproducible bugs, documentation problems, or host
+  configuration questions.
 - Keep pull requests small and focused. Describe the behavior change and the
   tests that cover it.
 - Report security problems privately as described in [SECURITY.md](SECURITY.md),

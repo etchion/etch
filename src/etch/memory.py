@@ -4,7 +4,8 @@ This module is the product core for the local memory kernel:
 - raw conversation evidence (L0) is appended locally and searchable;
 - memories are records with immutable revision DAG entries (L1); the current
   view is derived from the head revision; tombstone/restore are explicit;
-- SQLite stores local memory, evidence, revision data, and settings;
+- SQLite stores local memory, evidence, revision data, settings, and a
+  forward-compatible change outbox;
 - writes are direct: no candidate queue, no approval step, no external LLM.
 """
 
@@ -61,8 +62,9 @@ MAX_STATE_KEY_CHARS = 64
 MAX_RESULT_BODY_CHARS = 500
 MEMORY_SCORE_MAX_CHARS = 8_000
 
-# Limits for imported revisions. Local writes keep the stricter limits above;
-# imported revisions accept wider limits (e.g. 101-char tags, 5000-char provenance).
+# Compatibility limits for snapshots produced by older 0.1.x devices. Local
+# writes keep the stricter limits above; remote apply must not reject data an
+# older release legitimately wrote (e.g. 101-char tags, 5000-char provenance).
 MAX_REMOTE_TAG_CHARS = 4_096
 MAX_REMOTE_PROVENANCE_CHARS = 100_000
 MAX_REMOTE_REASON_CHARS = 4_000
