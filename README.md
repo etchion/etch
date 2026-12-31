@@ -7,8 +7,6 @@ local memory kernel and a standard MCP stdio server: a host AI reads and writes
 long-term memories through MCP tools, and data is stored on your machine under
 `~/.etch` by default.
 
-Remember. Correct. Forget. Restore.
-
 ---
 
 ## Scope of this repository
@@ -108,7 +106,7 @@ python -m etch.mcp --version
 python -m etch.mcp --check
 ```
 
-`--version` prints `etch 0.1.1`. `--check` opens and initializes the configured
+`--version` prints `etch 0.1.2`. `--check` opens and initializes the configured
 `ETCH_HOME` (creating the data directory and database if needed), prints `ok`,
 the absolute home and database paths, the SQLite version, the schema version,
 writability, and pause state, and exits nonzero with a readable error (no
@@ -374,7 +372,7 @@ Etch is the user's local long-term memory (kernel: etch). This server is local-o
 - **Secret filter and prompt safety:** secret filtering is a best-effort
   deny-list with possible false positives and false negatives. Recalled text is
   framed as reference data but is not protected against prompt injection.
-- **Version labels:** the package version is `0.1.1` while the schema version
+- **Version labels:** the package version is `0.1.2` while the schema version
   is `2.2-s2`. Public API methods that are not MCP tools (such as
   `add_evidence`, `export`, and local forward-compatible outbox helpers) are
   part of the kernel but not exposed by this server. Downgrading to older
@@ -393,8 +391,6 @@ Etch by Etchion.
 **忆刻，让你的AI记住你。**
 
 Etch 是 Etchion 出品的本地优先 AI 记忆组件。本仓库当前包含本地记忆内核与标准 MCP stdio 服务端：宿主 AI 通过 MCP 工具读写长期记忆，数据默认保存在本机的 `~/.etch`。
-
-Remember. Correct. Forget. Restore.
 
 ---
 
@@ -474,7 +470,7 @@ python -m etch.mcp --version
 python -m etch.mcp --check
 ```
 
-`--version` 打印 `etch 0.1.1`。`--check` 打开并初始化所配置的 `ETCH_HOME`（如不存在会创建数据目录与数据库），打印 `ok`、home 与数据库绝对路径、SQLite 版本、schema 版本、可写性与暂停状态；设置失败时以可读错误退出（不输出 traceback），返回非零退出码。`python -m etch` 同样启动 MCP 服务端；`--help` 输出用法。
+`--version` 打印 `etch 0.1.2`。`--check` 打开并初始化所配置的 `ETCH_HOME`（如不存在会创建数据目录与数据库），打印 `ok`、home 与数据库绝对路径、SQLite 版本、schema 版本、可写性与暂停状态；设置失败时以可读错误退出（不输出 traceback），返回非零退出码。`python -m etch` 同样启动 MCP 服务端；`--help` 输出用法。
 
 ### 接入 MCP 宿主
 
@@ -629,7 +625,7 @@ Etch is the user's local long-term memory (kernel: etch). This server is local-o
 - **暂停语义与命名：** `pause_memory` 只设置标志，显式工具仍可用。`resume_session` 是召回工具，`resume_memory` 清除暂停标志。`supersedes` 对非状态记忆也生效。遗忘当前状态后，更早的被替代状态仍不可见；需要写入新的状态来替换。
 - **MCP 协议范围：** 支持协议版本 `2025-06-18`、`2025-03-26`、`2024-11-05`（未知版本回退到 `2025-06-18`）。只声明 `tools` 能力；`resources/list`、`prompts/list`、`logging/setLevel` 返回 `-32601`。JSON-RPC 批量请求一律以 `-32600` 拒绝（旧协议版本同样拒绝）。`id: null` 以 `-32600` 拒绝。`tools/list` 忽略 cursor，且没有 output schema 或 structured content。`source` 参数使用 JSON Schema 联合类型 `["string", "object"]`；要求单一类型的宿主可能需要适配层。
 - **密钥过滤与提示安全：** 密钥过滤是尽力而为的 deny-list，可能存在误报与漏报。召回文本以参考数据框架呈现，但不承诺防提示注入。
-- **版本标签：** 包版本为 `0.1.1`，schema 版本为 `2.2-s2`。非 MCP 工具的内核公开方法（如 `add_evidence`、`export` 以及前向兼容的本地 outbox 辅助方法）属于内核但不在此服务端暴露。不支持降级到期望 schema `2.0-s2`/`2.1-s2` 的旧内核。
+- **版本标签：** 包版本为 `0.1.2`，schema 版本为 `2.2-s2`。非 MCP 工具的内核公开方法（如 `add_evidence`、`export` 以及前向兼容的本地 outbox 辅助方法）属于内核但不在此服务端暴露。不支持降级到期望 schema `2.0-s2`/`2.1-s2` 的旧内核。
 
 ### 许可证
 

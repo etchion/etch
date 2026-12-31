@@ -1994,6 +1994,92 @@ class MemoryCore:
                 break
         return out
 
+    def list_records_page(
+        self,
+        *,
+        limit: int = 50,
+        offset: int = 0,
+        include_superseded: bool = False,
+    ) -> dict[str, Any]:
+        limit = max(1, min(1000, int(limit)))
+        offset = max(0, int(offset))
+        rows = self._conn.execute(
+            "SELECT r.record_id, r.updated_at, v.snapshot_json, v.kind"
+            " FROM records r JOIN revisions v ON v.revision_id = r.head_revision_id"
+            " ORDER BY r.updated_at DESC, r.record_id DESC"
+        ).fetchall()
+        out: list[dict[str, Any]] = []
+        seen_scopes: set[tuple[str, str]] = set()
+        matched = 0
+        for row in rows:
+            snapshot = json.loads(row["snapshot_json"])
+            is_tombstone = (
+                row["kind"] == "tombstone" or snapshot.get("kind") == "tombstone"
+            )
+            if is_tombstone:
+                continue
+            superseded = _is_superseded_snapshot(snapshot)
+            if superseded and not include_superseded:
+                continue
+            if not superseded:
+                scope = _state_scope(snapshot)
+                if scope is not None:
+                    if scope in seen_scopes:
+                        continue
+                    seen_scopes.add(scope)
+            if matched >= offset and len(out) < limit:
+                out.append(self._public_snapshot(snapshot))
+            matched += 1
+        return {"memories": out, "total": matched}
+
+    def _last_live_statement(self, record_id: str) -> str | None:
+        rows = self._conn.execute(
+            "SELECT snapshot_json FROM revisions"
+            " WHERE record_id=? AND kind != 'tombstone'"
+            " ORDER BY rowid DESC LIMIT 1",
+            (record_id,),
+        ).fetchall()
+        for row in rows:
+            snapshot = json.loads(row["snapshot_json"])
+            statement = snapshot.get("statement")
+            if isinstance(statement, str):
+                return statement
+        return None
+
+    def list_forgotten_page(
+        self, *, limit: int = 50, offset: int = 0
+    ) -> dict[str, Any]:
+        limit = max(1, min(1000, int(limit)))
+        offset = max(0, int(offset))
+        rows = self._conn.execute(
+            "SELECT r.record_id, r.updated_at, v.snapshot_json, v.kind"
+            " FROM records r JOIN revisions v ON v.revision_id = r.head_revision_id"
+            " ORDER BY r.updated_at DESC, r.record_id DESC"
+        ).fetchall()
+        out: list[dict[str, Any]] = []
+        matched = 0
+        for row in rows:
+            snapshot = json.loads(row["snapshot_json"])
+            is_tombstone = (
+                row["kind"] == "tombstone" or snapshot.get("kind") == "tombstone"
+            )
+            if not is_tombstone:
+                continue
+            if matched >= offset and len(out) < limit:
+                record_id = str(snapshot["recordId"])
+                out.append(
+                    {
+                        "recordId": record_id,
+                        "status": "forgotten",
+                        "lastStatement": self._last_live_statement(record_id),
+                        "forgottenAt": snapshot.get("forgottenAt"),
+                        "reason": snapshot.get("reason"),
+                        "updatedAt": snapshot.get("createdAt"),
+                    }
+                )
+            matched += 1
+        return {"memories": out, "total": matched}
+
     def history(self, record_id: str) -> list[dict[str, Any]]:
         self._record_row(record_id)
         rows = self._conn.execute(

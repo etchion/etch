@@ -2,6 +2,24 @@
 
 All notable changes to this repository are documented here.
 
+## [0.1.2] - 2026-12-31
+
+Documentation and local kernel maintenance release.
+
+### Changed
+
+- README version references are updated to `0.1.2`, and an outdated tagline
+  was removed; the main slogan and product category remain consistent with the
+  current brand copy.
+- Package version is now `0.1.2`.
+
+### Added
+
+- The local memory kernel adds paginated read helpers `list_records_page` and
+  `list_forgotten_page` on `MemoryCore` for local tooling. They are Python API
+  methods only; the MCP server still exposes the same 11 local tools, and the
+  schema remains `2.2-s2`.
+
 ## [0.1.1] - 2026-12-30
 
 Audit remediation for the initial public snapshot.
